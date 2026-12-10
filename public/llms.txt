@@ -1,0 +1,16 @@
+# WeatherCheck
+
+> WeatherCheck is a free weather dashboard showing live local conditions, a 24-hour hourly forecast and a 7-day forecast for any city. Built by Nikhil Patil.
+
+## Pages
+
+- [Home](https://weathercheck.developwithnikhil.com/index.md): Weather dashboard overview (Markdown)
+- [About us](https://weathercheck.developwithnikhil.com/about.html): What WeatherCheck is and where data comes from
+- [Contact](https://weathercheck.developwithnikhil.com/contact.html): Email contact@developwithnikhil.com
+- [Terms and conditions](https://weathercheck.developwithnikhil.com/terms.html)
+- [Privacy policy](https://weathercheck.developwithnikhil.com/privacy.html)
+
+## Machine-readable
+
+- [Sitemap](https://weathercheck.developwithnikhil.com/sitemap.xml)
+- [MCP server card](https://weathercheck.developwithnikhil.com/.well-known/mcp/server-card.json)

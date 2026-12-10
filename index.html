@@ -11,10 +11,63 @@
     <meta property="og:description" content="Current conditions, hourly trends, and a 7-day forecast for your location." />
     <meta property="og:url" content="https://weathercheck.developwithnikhil.com/" />
     <link rel="icon" type="image/svg+xml" href="/weathercheck.svg" />
+    <link rel="alternate" type="text/markdown" href="/index.md" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <title>WeatherCheck | Local Weather & Forecasts</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://weathercheck.developwithnikhil.com/#organization",
+          "name": "WeatherCheck",
+          "url": "https://weathercheck.developwithnikhil.com/",
+          "logo": "https://weathercheck.developwithnikhil.com/weathercheck.svg",
+          "founder": { "@type": "Person", "name": "Nikhil Patil" },
+          "email": "contact@developwithnikhil.com",
+          "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "email": "contact@developwithnikhil.com", "url": "https://weathercheck.developwithnikhil.com/contact.html" },
+          "sameAs": ["https://developwithnikhil.com/"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://weathercheck.developwithnikhil.com/#website",
+          "name": "WeatherCheck",
+          "url": "https://weathercheck.developwithnikhil.com/",
+          "publisher": { "@id": "https://weathercheck.developwithnikhil.com/#organization" }
+        },
+        {
+          "@type": "WebApplication",
+          "name": "WeatherCheck",
+          "url": "https://weathercheck.developwithnikhil.com/",
+          "applicationCategory": "WeatherApplication",
+          "operatingSystem": "Any",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "publisher": { "@id": "https://weathercheck.developwithnikhil.com/#organization" }
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <header><a href="/">WeatherCheck</a></header>
+      <main>
+        <h1>WeatherCheck: live local weather and 7-day forecast</h1>
+        <p>WeatherCheck shows current conditions, a 24-hour hourly forecast and a 7-day forecast for your location or any city you search. It reports temperature, feels-like temperature, humidity, wind speed and gusts, chance of rain, UV index, visibility, pressure, sunrise and sunset. Switch between Celsius and Fahrenheit.</p>
+        <p>Weather data comes from Google Weather and Open-Meteo.</p>
+      </main>
+      <footer>
+        <nav aria-label="Footer">
+          <a href="/about.html">About us</a>
+          <a href="/contact.html">Contact</a>
+          <a href="/terms.html">Terms and conditions</a>
+          <a href="/privacy.html">Privacy policy</a>
+          <a href="mailto:contact@developwithnikhil.com">contact@developwithnikhil.com</a>
+        </nav>
+        <p>Designed and developed by Nikhil Patil.</p>
+      </footer>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

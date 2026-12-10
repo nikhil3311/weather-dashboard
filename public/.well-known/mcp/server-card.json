@@ -1,0 +1,12 @@
+{
+  "name": "weathercheck",
+  "title": "WeatherCheck",
+  "version": "1.0.0",
+  "description": "In-browser WebMCP tool that searches a city and shows its weather on weathercheck.developwithnikhil.com.",
+  "websiteUrl": "https://weathercheck.developwithnikhil.com/",
+  "endpoint": "https://weathercheck.developwithnikhil.com/",
+  "transport": "webmcp",
+  "capabilities": {
+    "tools": { "search_city_weather": "Search a city by name and display its current weather and 7-day forecast." }
+  }
+}

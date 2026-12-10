@@ -133,6 +133,10 @@ const immediate24Hours = (hours, timeZone) => {
   return hours.slice(firstIndex < 0 ? 0 : firstIndex, (firstIndex < 0 ? 0 : firstIndex) + 24)
 }
 
+function Logo({ size = 36 }) {
+  return <svg className="logo-mark" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#123b68" /><g fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.4"><path d="M24 7v3M12.7 11.7l2.1 2.1M8 23h3m26 0h3m-6.3-11.3-2.1 2.1" /><path d="M16 25a8 8 0 1 1 15.5 2.8A7 7 0 0 1 33 41H17a8 8 0 0 1-1-16Z" /></g></svg>
+}
+
 function App() {
   const [location, setLocation] = useState(DEFAULT_LOCATION)
   const [weather, setWeather] = useState(null)
@@ -149,6 +153,27 @@ function App() {
   const [activeSection, setActiveSection] = useState(() => window.location.hash.slice(1) || 'overview')
   const [lastUpdated, setLastUpdated] = useState(null)
   const locationRequestRef = useRef(0)
+  const pickLocationRef = useRef(() => {})
+
+  useEffect(() => {
+    const modelContext = navigator.modelContext
+    if (!modelContext?.registerTool) return
+    const tool = {
+      name: 'search_city_weather',
+      description: 'Search for a city by name and show its current weather and 7-day forecast on the page.',
+      inputSchema: { type: 'object', properties: { city: { type: 'string', description: 'City name, e.g. Pune' } }, required: ['city'] },
+      async execute({ city }) {
+        const response = await fetch(`${GEO_API}?name=${encodeURIComponent(city)}&count=1&language=en&format=json`)
+        const data = await response.json()
+        const match = data.results?.[0]
+        if (!match) return { content: [{ type: 'text', text: `No city found for "${city}".` }] }
+        pickLocationRef.current(match)
+        return { content: [{ type: 'text', text: `Showing weather for ${match.name}, ${match.country || ''}.` }] }
+      },
+    }
+    try { modelContext.registerTool(tool) } catch { /* already registered */ }
+    return () => { try { modelContext.unregisterTool?.(tool.name) } catch { /* ignore */ } }
+  }, [])
 
   useEffect(() => {
     const updateSection = () => setActiveSection(window.location.hash.slice(1) || 'overview')
@@ -305,6 +330,8 @@ function App() {
     setError('')
   }
 
+  pickLocationRef.current = pickLocation
+
   const useCurrentLocation = () => {
     const requestId = ++locationRequestRef.current
     if (!navigator.geolocation) return setError('Location is not supported by this browser.')
@@ -374,7 +401,7 @@ function App() {
     <div className="app-shell">
       <header className="topbar">
         <a className="brand" href="/" aria-label="WeatherCheck home">
-          <span className="brand-mark"><CloudSun size={25} /></span>
+          <Logo />
           <span>WeatherCheck<span className="brand-dot">.</span></span>
         </a>
         <nav id="primary-navigation" className={mobileNav ? 'main-nav open' : 'main-nav'}>
@@ -499,7 +526,18 @@ function App() {
           </article>}
         </section>
       </main>
-      <footer><span>WeatherCheck<span className="brand-dot">.</span></span><span>Designed &amp; Developed by Nikhil Patil. For Contact Visit: <a href="https://developwithnikhil.com/" target="_blank" rel="noreferrer">developwithnikhil.com</a></span><span>© {new Date().getFullYear()} Nikhil Patil - All Rights Reserved.</span>{weather?.source && <span className="weather-attribution">Weather data: <a href={weather.source === 'open-meteo' ? 'https://open-meteo.com/' : 'https://developers.google.com/maps/documentation/weather'} target="_blank" rel="noreferrer">{dataSourceLabel}</a></span>}</footer>
+      <footer>
+        <div className="footer-brand">
+          <a className="brand" href="/" aria-label="WeatherCheck home"><Logo /><span>WeatherCheck<span className="brand-dot">.</span></span></a>
+          <p>WeatherCheck gives you live local conditions, a 24-hour hourly outlook and a 7-day forecast for any city, with temperature, wind, rain, UV and daylight details in one simple dashboard.</p>
+        </div>
+        <nav className="footer-links" aria-label="Footer">
+          <a href="/about.html">About us</a>
+          <a href="/contact.html">Contact</a>
+          <a href="/terms.html">Terms and conditions</a>
+          <a href="/privacy.html">Privacy policy</a>
+        </nav>
+        <span>Designed &amp; Developed by Nikhil Patil. For Contact Visit: <a href="https://developwithnikhil.com/" target="_blank" rel="noreferrer">developwithnikhil.com</a></span><span>© {new Date().getFullYear()} Nikhil Patil - All Rights Reserved.</span>{weather?.source && <span className="weather-attribution">Weather data: <a href={weather.source === 'open-meteo' ? 'https://open-meteo.com/' : 'https://developers.google.com/maps/documentation/weather'} target="_blank" rel="noreferrer">{dataSourceLabel}</a></span>}</footer>
     </div>
   )
 }

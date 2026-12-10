@@ -186,3 +186,10 @@ h1 { font-size: 46px; }
 	.rain-chance { margin-top: 7px; }
 	.day-details-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; }
 }
+.logo-mark { display: block; flex: 0 0 auto; border-radius: 11px; }
+@media (max-width: 480px) { .logo-mark { width: 32px; height: 32px; } }
+footer .brand { color: var(--navy); }
+.footer-brand { flex: 1 1 100%; max-width: 520px; }
+.footer-brand p { margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: #6b7a89; }
+.footer-links { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 12px; }
+.footer-links a { color: var(--navy); font-weight: 600; }

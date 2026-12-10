@@ -1,0 +1,20 @@
+RewriteEngine On
+
+# Serve Markdown to agents that ask for it
+RewriteCond %{HTTP:Accept} text/markdown
+RewriteRule ^$ /index.md [L]
+<Files "index.md">
+  ForceType "text/markdown; charset=utf-8"
+</Files>
+
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} == '/'">
+    Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+    Header append Vary "Accept"
+  </If>
+</IfModule>
+
+# SPA fallback
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /index.html [L]
