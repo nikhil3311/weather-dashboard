@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap');
+:root { --navy: #123b68; --ink: #1c2d3f; --muted: #5f7184; --line: #e3eaf0; --coral: #ef6d5a; --blue: #337cbd; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.7 'Source Sans 3', system-ui, sans-serif; color: var(--ink); background: radial-gradient(circle at 82% -5%, #e8f3f6 0, transparent 31rem), #f5f8fa; min-height: 100vh; display: flex; flex-direction: column; }
+a { color: var(--blue); }
+.site-header { background: rgba(255,255,255,.92); border-bottom: 1px solid var(--line); }
+.site-header-inner, .site-footer-inner, .page { max-width: 880px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; height: auto; min-height: 72px; }
+.brand { display: flex; align-items: center; gap: 9px; color: var(--navy); font-weight: 800; font-size: 21px; text-decoration: none; }
+.brand svg { display: block; width: 36px; height: 36px; flex: none; }
+.brand-dot { color: var(--coral); }
+.site-nav { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; font-weight: 600; }
+.site-nav a { color: var(--navy); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { border-bottom-color: var(--coral); }
+.page { flex: 1; width: 100%; padding-top: 40px; padding-bottom: 56px; }
+.page h1 { font-size: 38px; line-height: 1.2; color: var(--navy); margin: 0 0 8px; }
+.page .lead { color: var(--muted); font-size: 19px; margin: 0 0 28px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px 28px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(18,59,104,.05); }
+.card h2 { font-size: 21px; color: var(--navy); margin: 0 0 8px; }
+.card p, .card ul { margin: 0 0 10px; }
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+.card ul { padding-left: 22px; }
+.back-link { display: inline-block; margin-top: 8px; font-weight: 600; text-decoration: none; }
+.site-footer { border-top: 1px solid var(--line); background: #fff; font-size: 14px; color: var(--muted); }
+.site-footer-inner { padding-top: 22px; padding-bottom: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+@media (max-width: 560px) { .page h1 { font-size: 30px; } .card { padding: 20px; } }
